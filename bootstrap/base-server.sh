@@ -6,18 +6,14 @@ echo "Updating system..."
 sudo apt update
 sudo apt upgrade -y
 
-echo "Installing common packages..."
-sudo apt install -y \
-    curl \
-    git \
-    htop \
-    ufw \
-    fail2ban
+log() {
+    echo "[BOOTSTRAP] $1"
+}
 
-echo "Configuring firewall..."
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-sudo ufw allow ssh
-sudo ufw --force enable
+log "Installing Packages."
 
-echo "Bootstrap complete."
+./modules/install-common-packages.sh
+./modules/setup-firewall.sh
+./modules/setup-ssh-hardening.sh
+
+log "Bootstrap complete."
